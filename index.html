@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#c85d91">
+<meta name="description" content="Study Voice - استمع إلى ملفاتك الدراسية بصوت واضح ومناسب للغتك.">
+<title>Study Voice | المذاكرة بالصوت</title>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<style>
+:root{--pink:#c85d91;--pink2:#f8e6ef;--pink3:#fff7fa;--ink:#34313a;--muted:#77717c;--line:#eadde4;--card:#fff;--bg:#faf7f9;--gray:#f1edf0;--good:#237a58;--bad:#b33d55}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.65}
+button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
+.wrap{max-width:980px;margin:auto;padding:22px 16px 50px}
+header{display:flex;align-items:center;gap:14px;margin:8px 0 22px}
+.logo{width:54px;height:54px;border-radius:17px;background:var(--pink2);display:grid;place-items:center;font-size:27px}
+h1{font-size:25px;margin:0}header p{margin:2px 0;color:var(--muted);font-size:14px}
+.pill{margin-right:auto;background:var(--pink2);color:#914064;border-radius:99px;padding:5px 11px;font-size:12px}
+.hero{background:linear-gradient(120deg,#f9e7ef,#f3edf1);border:1px solid var(--line);border-radius:22px;padding:24px;margin-bottom:18px}
+.hero h2{margin:0 0 5px;font-size:23px}.hero p{margin:0;color:#675c65}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:0 5px 20px #5d294008}
+.card h3{font-size:17px;margin:0 0 14px}.full{grid-column:1/-1}
+.drop{display:block;text-align:center;border:2px dashed #d9afc3;border-radius:15px;padding:24px 12px;background:var(--pink3);cursor:pointer}
+.drop:hover{background:#fceef4}.drop strong{display:block}.drop small,.muted{color:var(--muted)}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.fileline{font-size:13px;color:var(--muted);margin:10px 0}
+.btn{border:0;border-radius:11px;padding:10px 15px;font-weight:700}
+.primary{background:var(--pink);color:white}.soft{background:var(--pink2);color:#853a60}.outline{background:white;border:1px solid var(--line);color:var(--ink)}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}.btnrow .btn{flex:1;min-width:100px}
+textarea{width:100%;min-height:190px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff;color:var(--ink)}
+label.field{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--pink)}
+.stats{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);margin-top:6px}
+.status{padding:10px 12px;background:var(--gray);border-radius:10px;font-size:13px;color:#5d5660;margin-top:12px}
+.progress{height:8px;background:#eee7ec;border-radius:99px;overflow:hidden;margin-top:13px}.bar{height:100%;width:0;background:var(--pink);transition:width .2s}
+.note{font-size:12px;color:var(--muted);margin:15px 2px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.wrap{padding:15px 12px 35px}.hero{padding:19px}h1{font-size:21px}.pill{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">🎧</div><div><h1>Study Voice</h1><p>اسمع دروسك بدل ما تقرأها</p></div><span class="pill">مجاني · بدون حساب</span></header>
+<section class="hero"><h2>حوّل ملفاتك الدراسية إلى صوت</h2><p>ارفع ملفك، اختر الصوت والسرعة، وابدأ الاستماع في أي وقت.</p></section>
+<main class="grid">
+<section class="card">
+<h3>📁 ارفع ملفك الدراسي</h3>
+<label class="drop" for="file"><span style="font-size:32px">📄</span><strong>اضغط لاختيار ملف</strong><small>PDF أو DOCX أو TXT</small></label>
+<input id="file" type="file" accept=".pdf,.docx,.txt,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+<div class="fileline" id="filename">لم يتم اختيار ملف</div>
+<button class="btn primary" id="extract" style="width:100%">استخراج النص من الملف</button>
+<div class="status" id="status" role="status" aria-live="polite">يمكنك رفع ملف أو لصق النص مباشرة.</div>
+</section>
+<section class="card">
+<h3>🎙️ إعدادات القراءة</h3>
+<label class="field" for="voice">الصوت المتاح على جهازك</label><select id="voice"><option>جارٍ تحميل الأصوات...</option></select>
+<label class="field" for="speed">سرعة القراءة: <span id="speedval">1.0</span>×</label>
+<input id="speed" type="range" min=".65" max="1.5" step=".05" value="1">
+<div class="stats"><span>بطيئة</span><span>سريعة</span></div>
+<label class="field" for="lang">لغة القراءة</label>
+<select id="lang"><option value="auto">تلقائي حسب النص</option><option value="ar">العربية</option><option value="en">English</option></select>
+</section>
+<section class="card full">
+<h3>📝 النص الدراسي</h3>
+<textarea id="text" placeholder="سيظهر النص المستخرج هنا... أو الصق النص الذي تريد الاستماع إليه."></textarea>
+<div class="stats"><span id="words">0 كلمة</span><span id="detected">اللغة: لم تُحدد</span></div>
+</section>
+<section class="card full">
+<h3>▶️ التحكم في الاستماع</h3>
+<div class="btnrow">
+<button class="btn primary" id="play">▶ تشغيل</button>
+<button class="btn soft" id="pause">⏸ إيقاف مؤقت</button>
+<button class="btn soft" id="resume">⏯ استكمال</button>
+<button class="btn outline" id="stop">⏹ إنهاء</button>
+</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="stats"><span id="state">جاهز للاستماع</span><span id="part">0%</span></div>
+</section>
+</main>
+<p class="note">الخصوصية: تتم معالجة الملف داخل متصفحك ولا يتم إرساله إلى خادم Study Voice. يتطلب استخراج PDF وDOCX اتصالًا بالإنترنت لتحميل مكتبات القراءة. الملفات المصورة ضوئيًا (صور داخل PDF) قد لا يظهر نصها في هذه النسخة. الأصوات المتاحة تعتمد على جهازك ونظام التشغيل والمتصفح.</p>
+<footer>Study Voice · مساحة بسيطة لمذاكرة أسهل</footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+<script>
+(()=> {
+const $=id=>document.getElementById(id);
+let voices=[],chunks=[],chunkIndex=0,runId=0;
+const synth=window.speechSynthesis;
+function detectLanguage(s){const a=(s.match(/[\u0600-\u06FF]/g)||[]).length;const l=(s.match(/[A-Za-z]/g)||[]).length;return a>=l?'ar':'en'}
+function refreshVoices(){
+ if(!synth)return;
+ voices=synth.getVoices();
+ const wanted=$('lang').value==='auto'?( $('text').value.trim()?detectLanguage($('text').value):'ar'):$('lang').value;
+ const matching=voices.filter(v=>v.lang.toLowerCase().startsWith(wanted));
+ const list=matching.length?matching:voices;
+ $('voice').innerHTML='';
+ if(!list.length){$('voice').add(new Option('لا توجد أصوات متاحة',''));return}
+ list.forEach(v=>$('voice').add(new Option(`${v.name} (${v.lang})`,String(voices.indexOf(v)))));
+ const preferred=list.find(v=>v.lang.toLowerCase().startsWith(wanted))||list[0];
+ $('voice').value=String(voices.indexOf(preferred));
+}
+function setStatus(s){$('status').textContent=s}
+function updateText(){
+ const t=$('text').value.trim(),n=(t.match(/\S+/g)||[]).length;
+ $('words').textContent=n+' كلمة';
+ $('detected').textContent='اللغة: '+(t? (detectLanguage(t)==='ar'?'العربية':'الإنجليزية'):'لم تُحدد');
+ refreshVoices();
+}
+$('file').addEventListener('change',()=>{$('filename').textContent=$('file').files[0]?.name||'لم يتم اختيار ملف'});
+$('text').addEventListener('input',updateText);
+$('lang').addEventListener('change',refreshVoices);
+$('speed').addEventListener('input',()=>$('speedval').textContent=Number($('speed').value).toFixed(2));
+if(synth)synth.addEventListener?.('voiceschanged',refreshVoices);
+if(synth)synth.onvoiceschanged=refreshVoices;
+refreshVoices();
+$('extract').addEventListener('click',async()=>{
+ const f=$('file').files[0];if(!f){setStatus('اختاري ملفًا أولًا.');return}
+ setStatus('جارٍ استخراج النص...');
+ try{
+ let out='';
+ if(/\.txt$/i.test(f.name))out=await f.text();
+ else if(/\.docx$/i.test(f.name)){
+  if(!window.mammoth)throw Error('تعذر تحميل قارئ Word. تحققي من الإنترنت.');
+  const result=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});out=result.value;
+ }else if(/\.pdf$/i.test(f.name)){
+  if(!window.pdfjsLib)throw Error('تعذر تحميل قارئ PDF. تحققي من الإنترنت.');
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+  for(let p=1;p<=pdf.numPages;p++){const page=await pdf.getPage(p),content=await page.getTextContent();out+=content.items.map(x=>x.str).join(' ')+'\n';}
+ }else throw Error('صيغة الملف غير مدعومة. استخدمي PDF أو DOCX أو TXT.');
+ if(!out.trim())throw Error('لم نعثر على نص. ربما الملف ممسوح ضوئيًا كصور.');
+ $('text').value=out;updateText();setStatus('تم استخراج النص بنجاح. اضغطي تشغيل للاستماع.');
+ }catch(e){setStatus('تعذر استخراج النص: '+e.message)}
+});
+function finish(){ $('state').textContent='اكتملت القراءة';$('bar').style.width='100%';$('part').textContent='100%'}
+function speakNext(id){
+ if(id!==runId)return;
+ if(chunkIndex>=chunks.length){finish();return}
+ const u=new SpeechSynthesisUtterance(chunks[chunkIndex]);
+ const selected=voices[Number($('voice').value)];
+ const language=$('lang').value==='auto'?detectLanguage(chunks[chunkIndex]):$('lang').value;
+ u.lang=selected?.lang||(language==='ar'?'ar':'en-US');
+ if(selected)u.voice=selected;
+ u.rate=Number($('speed').value);
+ $('state').textContent=`جارٍ القراءة · ${chunkIndex+1} من ${chunks.length}`;
+ u.onend=()=>{if(id!==runId)return;chunkIndex++;const p=Math.round(chunkIndex/chunks.length*100);$('bar').style.width=p+'%';$('part').textContent=p+'%';speakNext(id)};
+ u.onerror=e=>{if(id===runId && !['canceled','interrupted'].includes(e.error))$('state').textContent='تعذر تشغيل الصوت: '+e.error};
+ synth.speak(u);
+}
+$('play').addEventListener('click',()=>{
+ const t=$('text').value.trim();if(!t){setStatus('ارفعي ملفًا أو الصقي نصًا أولًا.');return}
+ if(!synth){setStatus('متصفحك لا يدعم القراءة الصوتية. جربي Chrome أو Edge.');return}
+ synth.cancel();runId++;chunks=t.match(/[\s\S]{1,180}(?:\s|$)/g)||[t];chunkIndex=0;$('bar').style.width='0%';$('part').textContent='0%';speakNext(runId);
+});
+$('pause').addEventListener('click',()=>{if(synth?.speaking&&!synth.paused){synth.pause();$('state').textContent='متوقف مؤقتًا'}});
+$('resume').addEventListener('click',()=>{if(synth?.paused){synth.resume();$('state').textContent='مستمر في القراءة'}});
+$('stop').addEventListener('click',()=>{runId++;synth?.cancel();$('state').textContent='تم إنهاء القراءة';$('bar').style.width='0%';$('part').textContent='0%'});
+})();
+</script>
+</body>
+</html>
